@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="An interactive Python guide to machine learning, neural networks and AI, with live experiments, quizzes, flashcards and a self-study planner."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232451d6' stroke-width='1.8'%3E%3Cellipse cx='12' cy='12' rx='10' ry='7'/%3E%3Cellipse cx='12' cy='12' rx='6' ry='4'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%232451d6'/%3E%3C/svg%3E"><style>body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>The Gradient Path</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
@@ -320,6 +321,22 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
 .fc .ctl select { width: 100%; }
 .brand { white-space: nowrap; }
 @media (max-width: 520px) { #prog-text { display: none; } .top-progress { min-width: 40px; } }
+
+/* progress page */
+.pg-msg { margin: 14px 0 0; font-family: var(--font-ui); font-size: 14.5px; line-height: 1.5; max-width: 70ch; min-height: 0; }
+.pg-msg:empty { display: none; }
+.pg-msg.good { color: var(--good); } .pg-msg.bad { color: var(--bad); }
+.pg-preview { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); max-width: 640px; font-family: var(--font-ui); font-size: 15px; }
+.pg-preview ul { margin: 8px 0 10px; padding-left: 1.2em; }
+.pg-opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; line-height: 1.45; }
+.pg-opt input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.pg-code { margin-top: 22px; max-width: 720px; border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px 14px; background: var(--surface); }
+.pg-code summary { cursor: pointer; padding: 10px 0; font-family: var(--font-ui); font-weight: 600; }
+.pg-code textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 var(--font-mono); padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); resize: vertical; }
+.pg-steps { max-width: 70ch; padding-left: 1.3em; display: grid; gap: 10px; }
+.callout ul { padding-left: 1.2em; display: grid; gap: 8px; margin: 6px 0 12px; }
+.toc a[data-nudge] .tick { color: var(--signal); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.wbtn { font-family: var(--font-ui); }
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
@@ -1788,6 +1805,38 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
   <div id="cards-root" class="fc"></div>
 </section>
 
+<section class="chapter" id="ch-progress" data-id="progress" data-part="Tools" data-title="Save and restore progress" hidden>
+  <p class="eyebrow">Tools</p>
+  <h1>Save and restore progress</h1>
+  <p class="lead">This book has no accounts and no server. Your progress (chapters read, quiz answers, planner ticks, flashcard schedule, release checklist and weekly notes) is stored in this browser, on this device only. To keep it safe, or to move it to another device, save a progress file and load it whenever you need it.</p>
+  <div id="progress-root"></div>
+
+  <h2>How to keep your progress file safe</h2>
+  <ol class="pg-steps">
+    <li><b>Save often.</b> Save after each study session, or at least at the end of every planner week. It takes ten seconds. A small <i>Save</i> badge appears in the contents menu when you have unsaved changes and it has been a week since your last file.</li>
+    <li><b>Move it out of Downloads.</b> Put the file in a folder you will recognise, such as <code>Study/Gradient Path</code>. Downloads folders get tidied up and forgotten.</li>
+    <li><b>Keep two copies in two places.</b> For example, one in a cloud-synced folder (Google Drive, OneDrive, iCloud Drive or Dropbox) and one on a USB drive or a second computer. A single copy on a single disk is not a backup.</li>
+    <li><b>Keep the last few versions.</b> The file name includes the date and time, so new saves never overwrite old ones. If your newest file turns out to be damaged, you can fall back to the one before. Delete versions older than a month or two.</li>
+    <li><b>Treat it as private.</b> It contains your weekly review notes in your own words. It has no password in it, but anyone who has the file can read it, so never post it in a public place such as a public repository, forum or shared drive.</li>
+    <li><b>Test your backup once.</b> Open the book in a private (incognito) window, come back to this page, load your file and check that your progress appears. Then you know it works before you need it.</li>
+    <li><b>Save before anything risky.</b> Clearing &ldquo;cookies and site data&rdquo;, resetting or reinstalling your browser, or switching devices will erase this device&rsquo;s copy. Private windows forget everything when they close.</li>
+    <li><b>Do not edit the file by hand.</b> The book checks files when you load them and refuses damaged ones, but a hand-edited file may be rejected or load incorrectly.</li>
+  </ol>
+  <div class="callout recap"><span class="ct">Moving to a new device</span>
+    <p>Open the book on the new device, choose <b>Load progress file</b>, pick your most recent file, then choose <b>Replace</b> (or <b>Merge</b> if you have already started on that device) and confirm. The page reloads with everything restored.</p></div>
+
+  <h2>Please read: what this does and does not do</h2>
+  <div class="callout intuition"><span class="ct">Disclaimer</span>
+    <ul>
+      <li><b>Your progress stays with you.</b> The book does not send your progress anywhere. It is kept in your browser and in the files you choose to save. The author cannot see it and cannot recover it for you.</li>
+      <li><b>It can be lost.</b> Browsers can erase stored data when you clear site data, use a private window, uninstall the browser or run low on space, and some browsers clear data for sites you have not visited in a while. A saved file is the only protection.</li>
+      <li><b>It is not an official record.</b> Progress tracking is a convenience for your own study. It does not produce a certificate, a grade or proof of completion, and anyone with a progress file could edit it.</li>
+      <li><b>Provided as is.</b> This feature and the whole book come without warranty, and the author is not responsible for lost progress or for decisions made using the content. The material is educational. Software, laws and regulations change, so verify anything you rely on professionally.</li>
+      <li><b>Third-party requests.</b> Like any website, this one is delivered by a web host, and it loads fonts from Google Fonts and the maths-rendering library from cdnjs, so those services see an ordinary web request from your browser (including your IP address). Your progress is not part of those requests.</li>
+    </ul></div>
+  <nav class="next-prev" aria-label="Chapter navigation"></nav>
+</section>
+
 <section class="chapter" id="ch-cheatsheet" data-id="cheatsheet" data-num="" data-part="Reference" data-title="Formula cheat sheet" hidden><p class="eyebrow">Reference</p><h1>Formula cheat sheet</h1><p class="lead">Every key formula in the book on one page, with the chapter to revisit when one of them stops making sense.</p><div class="meta"></div><h2 id="cheatsheet-foundations">Foundations</h2>
 <div class="tablewrap"><table><thead><tr><th>Idea</th><th>Formula</th><th>Chapter</th></tr></thead><tbody><tr><td>Dot product</td><td>$\mathbf a\cdot\mathbf b=\sum_i a_ib_i=\lVert\mathbf a\rVert\lVert\mathbf b\rVert\cos\theta$</td><td><a href="#linear-algebra">2</a></td></tr><tr><td>Norms</td><td>$\lVert\mathbf x\rVert_2=\sqrt{\sum x_i^2},\quad\lVert\mathbf x\rVert_1=\sum\lvert x_i\rvert$</td><td><a href="#linear-algebra">2</a></td></tr><tr><td>Matrix product shapes</td><td>$(m\times n)(n\times p)\to(m\times p)$</td><td><a href="#linear-algebra">2</a></td></tr><tr><td>SVD</td><td>$A=U\Sigma V^\top$; truncating to the top $k$ singular values gives the best rank-$k$ approximation</td><td><a href="#linear-algebra">2</a></td></tr><tr><td>Chain rule</td><td>$\dfrac{dz}{dx}=\dfrac{dz}{dy}\dfrac{dy}{dx}$</td><td><a href="#calculus">3</a></td></tr><tr><td>Gradient</td><td>$\nabla f=\big(\partial f/\partial x_1,\dots,\partial f/\partial x_d\big)$, pointing uphill</td><td><a href="#calculus">3</a></td></tr><tr><td>Central difference</td><td>$f'(x)\approx\dfrac{f(x+h)-f(x-h)}{2h}$</td><td><a href="#calculus">3</a></td></tr><tr><td>Bayes' rule</td><td>$P(A\mid B)=\dfrac{P(B\mid A)\,P(A)}{P(B)}$</td><td><a href="#probability">4</a></td></tr><tr><td>Variance</td><td>$\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2$</td><td><a href="#probability">4</a></td></tr><tr><td>Entropy</td><td>$H(p)=-\sum_k p_k\log p_k$</td><td><a href="#probability">4</a></td></tr><tr><td>Cross-entropy</td><td>$H(p,q)=-\sum_k p_k\log q_k$</td><td><a href="#probability">4</a></td></tr><tr><td>KL divergence</td><td>$D_{\mathrm{KL}}(p\Vert q)=\sum_k p_k\log\dfrac{p_k}{q_k}=H(p,q)-H(p)$</td><td><a href="#probability">4</a></td></tr><tr><td>Softmax</td><td>$\dfrac{e^{z_k}}{\sum_j e^{z_j}}$; subtract $\max_j z_j$ first for stability</td><td><a href="#probability">4</a></td></tr><tr><td>Gradient descent</td><td>$\theta\leftarrow\theta-\eta\,\nabla L(\theta)$</td><td><a href="#optimization">5</a></td></tr><tr><td>Momentum</td><td>$\mathbf v_t=\beta\mathbf v_{t-1}+\nabla L,\ \ \theta_{t+1}=\theta_t-\eta\mathbf v_t$</td><td><a href="#optimization">5</a></td></tr><tr><td>Adam</td><td>$\theta_t=\theta_{t-1}-\eta\,\hat m_t/(\sqrt{\hat v_t}+\epsilon)$; defaults $\beta_1=0.9,\ \beta_2=0.999,\ \epsilon=10^{-8}$</td><td><a href="#optimization">5</a></td></tr></tbody></table></div>
 <h2 id="cheatsheet-classical-machine-learning">Classical machine learning</h2>
@@ -1828,7 +1877,19 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
       try { const v = localStorage.getItem('gp:' + k); if (v != null) return JSON.parse(v); } catch (e) {}
       return k in mem ? mem[k] : d;
     },
-    set(k, v) { mem[k] = v; try { localStorage.setItem('gp:' + k, JSON.stringify(v)); } catch (e) {} },
+    set(k, v) {
+      mem[k] = v; try { localStorage.setItem('gp:' + k, JSON.stringify(v)); } catch (e) {}
+      if (k !== 'meta') { const m = GP.store.get('meta', {}); m.changed = Date.now(); mem.meta = m; try { localStorage.setItem('gp:meta', JSON.stringify(m)); } catch (e) {} if (GP.onChange) GP.onChange(); }
+    },
+    /* everything the student has saved, except bookkeeping, as { key: value } */
+    all() {
+      const out = {};
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('gp:') === 0 && k !== 'gp:meta') { try { out[k.slice(3)] = JSON.parse(localStorage.getItem(k)); } catch (e) {} } } } catch (e) {}
+      Object.keys(mem).forEach((k) => { if (k !== 'meta' && !(k in out)) out[k] = mem[k]; });
+      return out;
+    },
+    remove(k) { delete mem[k]; try { localStorage.removeItem('gp:' + k); } catch (e) {} },
+    persistent() { try { localStorage.setItem('gp-probe', '1'); localStorage.removeItem('gp-probe'); return true; } catch (e) { return false; } },
   };
 
   /* ---- tiny DOM helper ---- */
@@ -2057,7 +2118,7 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
     const done = nums.filter((s) => read[s.dataset.id]).length;
     $('#prog-text').textContent = done + ' / ' + nums.length + ' read';
     $('#prog-bar').style.width = (nums.length ? (100 * done) / nums.length : 0) + '%';
-    $$('#toc a').forEach((a) => { const t = a.querySelector('.tick'); if (t) t.textContent = read[a.dataset.id] ? '✓' : ''; });
+    $$('#toc a').forEach((a) => { const t = a.querySelector('.tick'); if (t) t.textContent = read[a.dataset.id] ? '✓' : a.hasAttribute('data-nudge') ? 'Save' : ''; });
     $$('[data-markread]').forEach((b) => { b.textContent = read[b.dataset.markread] ? 'Read ✓ (undo)' : 'Mark chapter as read'; });
   }
   GP.refreshProgress = refreshProgress;
@@ -2082,6 +2143,7 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
       });
       if (sec.dataset.id === 'planner' && GP.planner) GP.planner($('#planner-root'));
       if (sec.dataset.id === 'cards' && GP.cards) GP.cards($('#cards-root'));
+      if (sec.dataset.id === 'progress' && GP.progress) GP.progress($('#progress-root'));
     }
     const i = sections.indexOf(sec), mk = (s, dir) => s ? h('a', { href: '#' + s.dataset.id, class: dir }, h('small', {}, dir === 'next' ? 'Next' : 'Previous'), s.dataset.title) : null;
     const nav = $('.next-prev', sec);
@@ -2110,6 +2172,7 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
     });
     window.addEventListener('hashchange', route);
     refreshProgress();
+    if (GP.updateNudge) GP.updateNudge();
     route();
     // KaTeX arrives from the CDN; typeset again once it is ready
     if (!window.katex) { const t = setInterval(() => { if (window.katex) { clearInterval(t); sections.filter((s) => s._init).forEach(GP.math); } }, 300); setTimeout(() => clearInterval(t), 15000); }
@@ -3140,6 +3203,237 @@ Kolmogorov-Smirnov drift test: statistic 0.119, p-value 2.4e-31</code></pre></di
   };
 })();
 
+/* progress.js: save and restore progress without accounts or a server.
+   Everything lives in the student's browser. A progress file (or a copy-and-paste code) moves it between devices. */
+(function () {
+  'use strict';
+  const GP = window.GP, h = GP.h;
+  const APP = 'the-gradient-path', FORMAT = 1, MAX_BYTES = 2 * 1024 * 1024, WEEK = 7 * 86400000, TOTAL_CHAPTERS = 18;
+  const BAD = new Set(['__proto__', 'constructor', 'prototype']);
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const keysOf = (o) => Object.keys(o).filter((k) => !BAD.has(k));
+  const ID = /^[a-z0-9-]{1,60}$/;
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* small checksum: catches truncated or damaged files (it is not a security feature) */
+  function fnv(str) { let x = 0x811c9dc5; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16).padStart(8, '0'); }
+  function toB64(text) { const b = new TextEncoder().encode(text); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+  function fromB64(b64) { const s = atob(b64); return new TextDecoder().decode(Uint8Array.from(s, (c) => c.charCodeAt(0))); }
+
+  /* ---------- validation: accept only the shapes this book itself writes ---------- */
+  const SIMPLE = ['read', 'planner', 'cards', 'cards-filter', 'checklist'];
+  const SAN = {
+    read(v) { if (!isObj(v)) return null; const o = {}; keysOf(v).forEach((k) => { if (ID.test(k) && v[k]) o[k] = 1; }); return o; },
+    quiz(v) { if (!isObj(v)) return null; const o = {}; keysOf(v).forEach((k) => { if (/^\d{1,3}$/.test(k) && Number.isInteger(v[k]) && v[k] >= 0 && v[k] < 10) o[k] = v[k]; }); return o; },
+    planner(v) {
+      if (!isObj(v)) return null;
+      const o = { done: {}, notes: {} };
+      if (typeof v.hours === 'number' && isFinite(v.hours)) o.hours = Math.min(20, Math.max(2, Math.round(v.hours)));
+      if (typeof v.start === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.start)) o.start = v.start;
+      if (['generalist', 'datasci', 'mle', 'aieng'].includes(v.track)) o.track = v.track;
+      if (v.math === 'rusty' || v.math === 'comfortable') o.math = v.math;
+      if (isObj(v.done)) keysOf(v.done).forEach((k) => { if (/^[a-z0-9:-]{1,80}$/.test(k) && v.done[k]) o.done[k] = true; });
+      if (isObj(v.notes)) keysOf(v.notes).forEach((k) => { if (/^\d{1,3}$/.test(k) && typeof v.notes[k] === 'string' && v.notes[k]) o.notes[k] = v.notes[k].slice(0, 5000); });
+      return o;
+    },
+    cards(v) {
+      if (!isObj(v)) return null; const o = {};
+      keysOf(v).forEach((k) => { const a = v[k]; if (/^[0-9a-f]{8}$/.test(k) && Array.isArray(a) && a.length === 2 && Number.isInteger(a[0]) && a[0] >= 0 && a[0] <= 5 && Number.isInteger(a[1]) && a[1] > 0 && a[1] < 1e6) o[k] = [a[0], a[1]]; });
+      return o;
+    },
+    'cards-filter'(v) { return typeof v === 'string' && /^(all|[a-z0-9-]{1,60})$/.test(v) ? v : null; },
+    checklist(v) { if (!isObj(v)) return null; const o = {}; keysOf(v).forEach((k) => { if (/^\d{1,2}\.\d{1,2}$/.test(k) && v[k]) o[k] = true; }); return o; },
+  };
+  function sanitizeKey(k, v) {
+    if (k.indexOf('quiz:') === 0) return ID.test(k.slice(5)) ? SAN.quiz(v) : null;
+    return SIMPLE.includes(k) ? SAN[k](v) : null;
+  }
+
+  function summarize(d) {
+    const quizKeys = Object.keys(d).filter((k) => k.indexOf('quiz:') === 0);
+    return {
+      read: Object.keys(d.read || {}).length,
+      answered: quizKeys.reduce((n, k) => n + Object.keys(d[k]).length, 0),
+      tasks: Object.keys((d.planner || {}).done || {}).length,
+      notes: Object.keys((d.planner || {}).notes || {}).length,
+      cards: Object.keys(d.cards || {}).length,
+      checks: Object.keys(d.checklist || {}).length,
+    };
+  }
+  const describe = (s) => [
+    s.read + ' of ' + TOTAL_CHAPTERS + ' chapters marked as read', s.answered + ' quiz answers', s.tasks + ' planner tasks done',
+    s.notes + ' weekly review notes', s.cards + ' flashcards started', s.checks + ' release-checklist items ticked'];
+
+  /* ---------- merge: keep everything, add what the file knows ---------- */
+  function merge(local, file) {
+    const out = JSON.parse(JSON.stringify(local));
+    Object.keys(file).forEach((k) => {
+      const f = file[k], l = out[k];
+      if (l === undefined) { out[k] = f; return; }
+      if (k === 'read' || k === 'checklist') out[k] = Object.assign({}, l, f);
+      else if (k.indexOf('quiz:') === 0) out[k] = Object.keys(f).length > Object.keys(l).length ? f : l;
+      else if (k === 'planner') {
+        const p = Object.assign({}, l, f); p.done = Object.assign({}, l.done, f.done); p.notes = Object.assign({}, l.notes);
+        Object.keys(f.notes || {}).forEach((w) => { if (!p.notes[w] || f.notes[w].length > p.notes[w].length) p.notes[w] = f.notes[w]; });
+        out[k] = p;
+      } else if (k === 'cards') {
+        const c = Object.assign({}, l);
+        Object.keys(f).forEach((id) => { const a = c[id], b = f[id]; if (!a || b[0] > a[0] || (b[0] === a[0] && b[1] > a[1])) c[id] = b; });
+        out[k] = c;
+      }
+      /* cards-filter: keep this device's choice */
+    });
+    return out;
+  }
+
+  /* ---------- file and code formats ---------- */
+  function makeFile() {
+    const data = GP.store.all();
+    return { app: APP, format: FORMAT, exported: new Date().toISOString(), note: 'Progress file for The Gradient Path. It is private to you and may contain your own notes. Keep it somewhere safe and do not edit it by hand.', summary: summarize(data), data, checksum: fnv(JSON.stringify(data)) };
+  }
+  function parse(raw) {
+    let text = String(raw || '').trim();
+    if (!text) throw new Error('Nothing to load: the file or the box is empty.');
+    if (text.length > MAX_BYTES) throw new Error('This is too large to be a progress file.');
+    if (text.indexOf('GP1.') === 0) {
+      try { text = fromB64(text.slice(4).replace(/\s+/g, '')); } catch (e) { throw new Error('That progress code looks damaged. Copy it again and make sure you take all of it.'); }
+    }
+    let obj; try { obj = JSON.parse(text); } catch (e) { throw new Error('This does not look like a progress file (it could not be read).'); }
+    if (!isObj(obj) || obj.app !== APP) throw new Error('This file was not made by The Gradient Path.');
+    if (typeof obj.format === 'number' && obj.format > FORMAT) throw new Error('This file was made by a newer version of the book. Open the latest version and try again.');
+    if (!isObj(obj.data)) throw new Error('The file has no progress in it.');
+    if (obj.checksum && obj.checksum !== fnv(JSON.stringify(obj.data))) throw new Error('The file looks damaged or was edited by hand, because its checksum does not match. Try an earlier copy.');
+    const clean = {}; let skipped = 0;
+    keysOf(obj.data).forEach((k) => { const v = sanitizeKey(k, obj.data[k]); if (v === null) skipped++; else clean[k] = v; });
+    if (!Object.keys(clean).length) throw new Error('The file has no progress that this version of the book recognises.');
+    return { data: clean, skipped, exported: typeof obj.exported === 'string' ? obj.exported : '' };
+  }
+
+  /* ---------- applying and undoing ---------- */
+  function writeAll(next, before) {
+    Object.keys(before).forEach((k) => { if (!(k in next)) GP.store.remove(k); });
+    Object.keys(next).forEach((k) => GP.store.set(k, next[k]));
+  }
+  function apply(data, mode) {
+    const before = GP.store.all();
+    try { localStorage.setItem('gp-undo', JSON.stringify({ t: Date.now(), data: before })); } catch (e) {}
+    writeAll(mode === 'replace' ? data : merge(before, data), before);
+    if (mode === 'replace') { const m = GP.store.get('meta', {}); m.lastSave = Date.now(); m.changed = m.lastSave; GP.store.set('meta', m); }
+  }
+  const readUndo = () => { try { const u = JSON.parse(localStorage.getItem('gp-undo')); return isObj(u) && isObj(u.data) ? u : null; } catch (e) { return null; } };
+  function undo() { const u = readUndo(); if (!u) return false; writeAll(u.data, GP.store.all()); try { localStorage.removeItem('gp-undo'); } catch (e) {} return true; }
+  function reloadSoon(msg) {
+    if (!GP.store.persistent()) { msg('Loaded for this tab only. This browser is blocking storage (often a private window), so open the book in a normal window to keep it.', 'bad'); return; }
+    msg('Done. Reloading the page so everything shows your progress…', 'good');
+    setTimeout(() => { try { location.reload(); } catch (e) {} }, 900);
+    setTimeout(() => msg('Done. Reload this page to see your progress everywhere.', 'good'), 3000);
+  }
+
+  /* ---------- the reminder badge on the contents menu ---------- */
+  function hasEnough(s) { return s.read + s.answered + s.tasks + s.cards + s.notes + s.checks >= 5; }
+  GP.updateNudge = function () {
+    const m = GP.store.get('meta', {}), s = summarize(GP.store.all());
+    const unsaved = !m.lastSave ? hasEnough(s) : (m.changed || 0) > m.lastSave && Date.now() - m.lastSave > WEEK;
+    const a = GP.$('#toc a[data-id="progress"]');
+    if (a) { if (unsaved) a.setAttribute('data-nudge', ''); else a.removeAttribute('data-nudge'); if (GP.refreshProgress) GP.refreshProgress(); }
+    return unsaved;
+  };
+  let nudgeTimer = 0;
+  GP.onChange = function () { clearTimeout(nudgeTimer); nudgeTimer = setTimeout(GP.updateNudge, 800); };
+
+  /* ---------- the page ---------- */
+  const fmtWhen = (ms) => new Date(ms).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const ago = (ms) => { const d = Math.floor((Date.now() - ms) / 86400000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+  const fileName = () => { const n = new Date(); return 'gradient-path-progress-' + n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()) + '-' + pad(n.getHours()) + pad(n.getMinutes()) + '.json'; };
+
+  GP.progress = function (root) {
+    root.replaceChildren();
+    let staged = null;
+    const banner = h('div'), tiles = h('div', { class: 'pl-summary' }), msgEl = h('p', { class: 'pg-msg', role: 'status' }), stage = h('div'), undoBox = h('div');
+    const msg = (t, kind) => { msgEl.textContent = t || ''; msgEl.className = 'pg-msg' + (kind ? ' ' + kind : ''); };
+
+    function refresh() {
+      const m = GP.store.get('meta', {}), s = summarize(GP.store.all());
+      banner.replaceChildren();
+      if (!GP.store.persistent()) banner.append(h('div', { class: 'callout pitfall' }, h('span', { class: 'ct' }, 'Progress is not being kept'), h('p', {}, 'This browser is blocking storage, which often means a private window. Your progress will disappear when you close this tab. Save a progress file before you leave.')));
+      else if (GP.updateNudge()) banner.append(h('div', { class: 'callout try' }, h('span', { class: 'ct' }, 'Time to save'), h('p', {}, m.lastSave ? 'You have changes that are not in a file, and your last saved file is ' + ago(m.lastSave) + '.' : 'You have made progress but have never saved a progress file. Saving takes ten seconds.')));
+      const tile = (k, v) => h('div', {}, h('span', { class: 'k' }, k), h('div', { class: 'v' }, v));
+      tiles.replaceChildren(tile('Chapters read', s.read + ' of ' + TOTAL_CHAPTERS), tile('Quiz answers', String(s.answered)), tile('Planner tasks done', String(s.tasks)), tile('Flashcards started', String(s.cards)),
+        tile('Last saved to a file', m.lastSave ? ago(m.lastSave) : 'never'));
+      tiles.lastChild.lastChild.style.fontSize = '17px';
+      undoBox.replaceChildren();
+      const u = readUndo();
+      if (u) undoBox.append(h('p', { class: 'wnote' }, 'Loaded something by mistake? ', h('button', { type: 'button', class: 'wbtn ghost', onclick: () => { if (undo()) reloadSoon(msg); } }, 'Undo the last load'), ' This restores what was on this device just before it (from ' + fmtWhen(u.t) + ').'));
+    }
+
+    /* save */
+    async function save() {
+      const text = JSON.stringify(makeFile(), null, 2), name = fileName();
+      let done = false;
+      try {
+        const cl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+        if (cl) { await cl.save({ filename: name, data: text }); done = true; }
+      } catch (e) { if (e && e.code === 'declined') { msg('Save cancelled. Nothing was changed.'); return; } }
+      if (!done) {
+        try {
+          const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+          const a = h('a', { href: url, download: name, hidden: true }); document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000); done = true;
+        } catch (e) {}
+      }
+      if (!done) { msg('Your browser did not allow a download. Use the progress code below instead.', 'bad'); return; }
+      const m = GP.store.get('meta', {}); m.lastSave = Date.now(); GP.store.set('meta', m);
+      msg('Saved as ' + name + '. Now find it in your downloads and move it to a folder you will remember (see the checklist below). If no file appeared, use the progress code instead.', 'good');
+      refresh();
+    }
+
+    /* load: read, validate, preview, then apply */
+    function stageText(text) {
+      try { staged = parse(text); } catch (e) { staged = null; stage.replaceChildren(); msg(e.message, 'bad'); return; }
+      msg('');
+      const when = staged.exported ? new Date(staged.exported) : null, s = summarize(staged.data);
+      const radio = (val, checked, title, desc) => h('label', { class: 'pg-opt' }, h('input', { type: 'radio', name: 'pg-mode', value: val, checked }), h('span', {}, h('b', {}, title), ' ' + desc));
+      stage.replaceChildren(h('div', { class: 'pg-preview' },
+        h('b', {}, 'This file ' + (when && !isNaN(when) ? 'was saved on ' + fmtWhen(+when) + ' and ' : '') + 'contains:'),
+        h('ul', {}, describe(s).map((t) => h('li', {}, t))),
+        staged.skipped ? h('p', { class: 'wnote' }, staged.skipped + ' item(s) in the file were not recognised and will be ignored.') : null,
+        radio('merge', true, 'Merge (recommended).', 'Keep what is on this device and add what is in the file. Flashcards keep the more advanced box; planner settings come from the file.'),
+        radio('replace', false, 'Replace.', 'Erase what is on this device and use the file exactly. Choose this on a new device or to roll back.'),
+        h('div', { class: 'wrow' },
+          h('button', { type: 'button', class: 'wbtn', onclick: () => { const mode = (root.querySelector('input[name="pg-mode"]:checked') || {}).value || 'merge'; apply(staged.data, mode); stage.replaceChildren(); staged = null; reloadSoon(msg); } }, 'Load this progress'),
+          h('button', { type: 'button', class: 'wbtn ghost', onclick: () => { staged = null; stage.replaceChildren(); msg('Nothing was changed.'); } }, 'Cancel'))));
+    }
+    const picker = h('input', { type: 'file', accept: '.json,application/json,text/plain', hidden: true, 'aria-label': 'Choose a progress file' });
+    picker.addEventListener('change', () => {
+      const f = picker.files && picker.files[0]; if (!f) return;
+      if (f.size > MAX_BYTES) { msg('That file is too large to be a progress file.', 'bad'); picker.value = ''; return; }
+      const r = new FileReader(); r.onload = () => stageText(String(r.result)); r.onerror = () => msg('The file could not be read.', 'bad'); r.readAsText(f); picker.value = '';
+    });
+
+    /* progress code (works without file access) */
+    const codeOut = h('textarea', { class: 'exp', readonly: true, rows: 4, 'aria-label': 'Your progress code' }), codeIn = h('textarea', { class: 'exp', rows: 4, placeholder: 'Paste a progress code here (it starts with GP1.)', 'aria-label': 'Paste a progress code' });
+    const codeMsg = h('span', { class: 'wnote', role: 'status' });
+    const makeCode = () => { codeOut.value = 'GP1.' + toB64(JSON.stringify(makeFile())); };
+    const copyBtn = h('button', { type: 'button', class: 'wbtn ghost', onclick: () => {
+      makeCode(); const sel = () => { codeOut.focus(); codeOut.select(); codeMsg.textContent = 'Select and copy the code above.'; };
+      try { navigator.clipboard.writeText(codeOut.value).then(() => { codeMsg.textContent = 'Code copied. Paste it into a note or message to yourself and keep it safe.'; const m = GP.store.get('meta', {}); m.lastSave = Date.now(); GP.store.set('meta', m); refresh(); }, sel); } catch (e) { sel(); }
+    } }, 'Make and copy my code');
+    const codeBox = h('details', { class: 'pg-code' }, h('summary', {}, 'No file access? Use a progress code instead'),
+      h('p', { class: 'wnote' }, 'A progress code is your progress as one block of text. Keep it in a note-taking app or send it to yourself by email. It holds the same information as a file, so treat it as private too.'),
+      h('div', { class: 'wrow' }, copyBtn, codeMsg), codeOut,
+      h('p', { class: 'wnote', style: 'margin-top:14px' }, 'To restore from a code, paste it here:'), codeIn,
+      h('div', { class: 'wrow' }, h('button', { type: 'button', class: 'wbtn ghost', onclick: () => stageText(codeIn.value) }, 'Check this code')));
+
+    root.append(banner, tiles,
+      h('div', { class: 'wrow', style: 'margin-top:18px' },
+        h('button', { type: 'button', class: 'wbtn', onclick: save }, 'Save progress file'),
+        h('button', { type: 'button', class: 'wbtn ghost', onclick: () => picker.click() }, 'Load progress file…'), picker),
+      msgEl, stage, undoBox, codeBox);
+    refresh();
+  };
+})();
+
 </script>
 
+<noscript><p style="padding:24px;font:16px system-ui">This book needs JavaScript to run its interactive examples. Please enable it and reload.</p></noscript>
 </body></html>
